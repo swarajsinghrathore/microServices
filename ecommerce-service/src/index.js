@@ -5,6 +5,7 @@ const { connectElastic } = require('./config/elastic');
 const { ensureProductIndex } = require("./services/elasticService");
 const productRoutes = require("./routes/productRoutes");
 const { connectProducer, disconnectProducer } = require("./config/kafka");
+const importRoutes = require('./routes/importRoutes');
 
 const app = express();
 app.use(express.json());
@@ -14,6 +15,7 @@ app.get("/health", (_req, res) => res.json({ status: "ok" }));
 
 // Routes
 app.use("/products", productRoutes);
+app.use('/api/import', importRoutes);
 
 const PORT = process.env.PORT || 3002;
 

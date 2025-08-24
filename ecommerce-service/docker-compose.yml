@@ -93,6 +93,12 @@ services:
       - "5601:5601"
     depends_on:
       - elasticsearch
+  redis:
+    image: redis:6-alpine
+    container_name: redis
+    restart: always
+    ports:
+      - "6379:6379"
 
   # ------------------------
   # Services
@@ -105,12 +111,15 @@ services:
       - "3002:3002"
     environment:
       MONGO_URI: mongodb://admin:qwerty@mongo:27017/
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
     env_file:
       - ./.env
     depends_on:
       - mongo
       - kafka
       - elasticsearch
+      - redis
 
 volumes:
   mongo_data:
